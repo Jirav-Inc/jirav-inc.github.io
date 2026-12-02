@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Jirav for ChatGPT</title>
+<meta name="description" content="Add the Jirav FP&amp;A plugin to the ChatGPT desktop app: from your workspace, as a workspace admin, or on your own.">
+<link rel="icon" href="img/favicon.png">
+<style>
+  @font-face { font-family: "Figtree"; font-weight: 300 900; font-display: swap; src: url(img/figtree.woff2) format("woff2"); }
+  :root { --ink: #2b343b; --muted: #5d6870; --orange: #eb6133; --orange-dark: #d24f22; --orange-soft: #fdf0eb;
+          --page: #fcfcfc; --soft: #f5f5f5; --line: #e6e6e6; --card: #ffffff; --code: #f3f1ee; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+  html, body { overflow-x: hidden; }
+  body { margin: 0; background: var(--page); color: var(--ink);
+         font: 18px/1.6 "Figtree", "Proxima Nova", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 16px; }
+  header.bar { background: #fff; box-shadow: 0 2px 18px rgba(43, 52, 59, .06); position: relative; z-index: 2; }
+  header.bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 84px; }
+  .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--ink); }
+  .brand img { width: 58px; height: 58px; }
+  .brand span { font-size: 20px; font-weight: 600; }
+  .brand span em { font-style: normal; color: var(--muted); font-weight: 400; }
+  .pill { display: inline-block; background: var(--orange); color: #fff; text-decoration: none; border: 0;
+          border-radius: 100px; padding: 12px 26px; font: 600 17px/1 inherit; cursor: pointer; transition: background .15s; }
+  .pill:hover { background: var(--orange-dark); }
+  .pill.small { padding: 7px 14px; font-size: 14px; }
+  .hero { background: var(--soft); padding: 64px 0 56px; text-align: center; }
+  h1 { font-weight: 700; font-size: clamp(34px, 5.2vw, 54px); line-height: 1.15; letter-spacing: -.015em; margin: 0; }
+  .lede { font-size: clamp(18px, 2.2vw, 22px); color: var(--muted); max-width: 640px; margin: 16px auto 0; }
+  .choose { display: grid; grid-template-columns: repeat(2, 1fr); max-width: 760px; gap: 16px; margin: 36px auto 0; text-align: left; }
+  .choice { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; color: var(--ink); }
+  .choice b { display: block; font-size: 20px; margin-bottom: 4px; }
+  .choice span { color: var(--muted); font-size: 16px; }
+  .choice a { display: block; color: var(--orange-dark); font-weight: 600; font-size: 15px; margin-top: 10px; text-decoration: none; }
+  .choice a + a { margin-top: 4px; }
+  .choice a:hover { text-decoration: underline; }
+  main.wrap { padding-top: 48px; }
+  section.route { padding-top: 56px; }
+  .part { margin-top: 40px; }
+  .part + .part { border-top: 2px solid var(--line); padding-top: 48px; margin-top: 56px; }
+  h3.parth { font-size: 28px; margin: 0 0 8px; }
+  .eyebrow { color: var(--orange-dark); font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 6px; }
+  h2 { font-weight: 700; font-size: 34px; margin: 0 0 8px; letter-spacing: -.01em; line-height: 1.2; }
+  .sub { color: var(--muted); margin: 0 0 22px; }
+  .note { background: var(--orange-soft); border-radius: 12px; padding: 14px 18px; margin: 0 0 24px; }
+  .note b { font-weight: 700; }
+  video { width: 100%; display: block; border-radius: 18px; background: #0e2340; box-shadow: 0 20px 50px rgba(43, 52, 59, .18); margin: 0 0 30px; }
+  code { background: var(--code); padding: 3px 8px; border-radius: 6px; font: 16px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+  .repo { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; background: var(--card); border: 1px solid var(--line);
+          border-radius: 14px; padding: 14px 18px; margin: 0 0 30px; }
+  .repo code { font-size: 18px; background: none; padding: 0; flex: 1 1 260px; }
+  ol.steps { list-style: none; margin: 0; padding: 0; }
+  .step { display: grid; grid-template-columns: 56px 1fr; gap: 20px; padding: 28px 0; border-top: 1px solid var(--line); }
+  .num { width: 44px; height: 44px; border-radius: 50%; background: var(--orange); color: #fff; font-weight: 700;
+         font-size: 20px; display: grid; place-items: center; }
+  .step .body { min-width: 0; }
+  .step h3 { margin: 4px 0 4px; font-size: 24px; font-weight: 700; }
+  .step p { margin: 0 0 16px; color: var(--muted); }
+  .step p b { color: var(--ink); font-weight: 700; }
+  .step img { width: 100%; max-width: 840px; height: auto; display: block; border-radius: 14px; border: 1px solid var(--line);
+              box-shadow: 0 8px 28px rgba(43, 52, 59, .08); background: #fff; }
+  .panels { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 64px 0 0; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px 26px; min-width: 0; }
+  .panel h2 { font-size: 22px; }
+  .panel p, .panel li { color: var(--muted); }
+  .panel p { margin: 0 0 10px; }
+  .panel ul { margin: 0; padding-left: 20px; }
+  .panel li { margin: 0 0 8px; }
+  .panel b { color: var(--ink); }
+  .top { display: inline-block; margin-top: 18px; font-size: 15px; }
+  footer { margin-top: 56px; background: var(--ink); color: #c9d0d5; font-size: 15px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: space-between; padding-top: 26px; padding-bottom: 26px; }
+  footer a { color: #fff; }
+  a { color: var(--orange-dark); }
+  @media (max-width: 760px) {
+    header.bar .wrap { height: 70px; } .brand img { width: 46px; height: 46px; } .bar .pill { display: none; }
+    .hero { padding: 44px 0 40px; } .choose { grid-template-columns: 1fr; }
+    .step { grid-template-columns: 1fr; gap: 10px; } .panels { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="https://www.jirav.com"><img src="img/jirav-icon.png" alt="Jirav"><span>Jirav <em>for ChatGPT</em></span></a>
+    <a class="pill" href="#choose">Install steps</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Install the Jirav plugin for ChatGPT</h1>
+    <p class="lede">Add Jirav FP&amp;A to the ChatGPT desktop app, then ask about your plans, reports and numbers in plain English.</p>
+    <nav class="choose" id="choose" aria-label="Choose how you install">
+      <div class="choice"><b>In a ChatGPT workspace</b><span>ChatGPT Business or Enterprise: your admin adds Jirav once, then each member installs it.</span><a href="#admin">Part 1: admin adds it →</a><a href="#members">Part 2: members install it →</a></div>
+      <div class="choice"><b>On your own</b><span>A personal ChatGPT account, no admin involved.</span><a href="#own">Install it →</a></div>
+    </nav>
+  </div>
+</section>
+
+<main class="wrap">
+
+
+  <section class="route" id="workspace">
+    <p class="eyebrow">In a ChatGPT workspace</p>
+    <h2>Install Jirav for your workspace</h2>
+    <p class="sub">For ChatGPT Business and Enterprise, in two parts: your admin adds Jirav to the workspace once, then each member installs it.</p>
+  <div class="part" id="admin">
+    <p class="eyebrow">Part 1 · Your workspace admin, once</p>
+    <h3 class="parth">Add Jirav to the workspace</h3>
+    <p class="sub">A workspace admin does this once, in the workspace settings. Already done? <a href="#members">Skip to part 2</a>. You'll need this repository:</p>
+    <div class="repo"><code>https://github.com/Jirav-Inc/jirav-chatgpt-plugin</code><button class="pill small" onclick="copyText(this)">Copy</button></div>
+    <video controls playsinline preload="metadata" poster="img/poster-admin.jpg"><source src="admin.mp4" type="video/mp4"></video>
+    <ol class="steps">
+      <li class="step"><div class="num">1</div><div class="body">
+        <h3>Open Marketplaces</h3>
+        <p>In your workspace settings, open <b>Marketplaces</b> (under Plugins) and click <b>+ Add</b>.</p>
+        <img src="img/adm-1-marketplaces.png" alt="Marketplaces, Add" loading="lazy"></div></li>
+      <li class="step"><div class="num">2</div><div class="body">
+        <h3>Import marketplace</h3>
+        <p>Choose <b>Import marketplace</b> (<i>“Keep plugins updated from GitHub”</i>).</p>
+        <img src="img/adm-2-import.png" alt="Import marketplace" loading="lazy"></div></li>
+      <li class="step"><div class="num">3</div><div class="body">
+        <h3>Paste the repository</h3>
+        <p>Paste <code>https://github.com/Jirav-Inc/jirav-chatgpt-plugin</code> as the <b>Source</b>. Leave Path and Branch empty,
+          and click <b>Import marketplace</b>.</p>
+        <img src="img/adm-3-source.png" alt="Import marketplace from GitHub, with the source filled in" loading="lazy"></div></li>
+      <li class="step"><div class="num">4</div><div class="body">
+        <h3>Continue</h3>
+        <p>Tick <b>I understand and accept these risks</b> and click <b>Continue</b>.</p>
+        <img src="img/adm-4-continue.png" alt="Before you continue" loading="lazy"></div></li>
+      <li class="step"><div class="num">5</div><div class="body">
+        <h3>Imported</h3>
+        <p><code>jirav-inc/jirav-chatgpt-plugin</code> shows <b>Completed</b>. It syncs from GitHub every day, so your
+          workspace gets each new version of Jirav.</p>
+        <img src="img/adm-5-imported.png" alt="The marketplace, Completed" loading="lazy"></div></li>
+      <li class="step"><div class="num">6</div><div class="body">
+        <h3>Open its installation policy</h3>
+        <p>Under <b>Plugins</b>, open the <b>Jirav</b> tab and click the installation policy, <b>Available</b>.</p>
+        <img src="img/adm-6-policy.png" alt="Plugins, Jirav tab, installation policy" loading="lazy"></div></li>
+      <li class="step"><div class="num">7</div><div class="body">
+        <h3>Choose who gets it</h3>
+        <p><b>Available</b>: each member installs it themselves (<a href="#members">part 2</a>).
+          <b>Installed</b>: it's installed for everyone in the workspace.</p>
+        <img src="img/adm-7-who-gets-it.png" alt="Installation policy: Available or Installed" loading="lazy"></div></li>
+    </ol>
+  </div>
+  <div class="part" id="members">
+    <p class="eyebrow">Part 2 · Each member</p>
+    <h3 class="parth">Install Jirav in your ChatGPT app</h3>
+    <p class="note"><b>Jirav only shows up under Plugins once your admin has done <a href="#admin">part 1</a>.</b> No <b>Jirav</b> tab? Ask your admin.</p>
+    <p class="note">Installed Jirav on your own before? In <b>Plugins</b> › <b>Personal</b>, open its <b>⋯</b> menu and choose <b>Uninstall</b>, so only your workspace’s copy is left.</p>
+    <video controls playsinline preload="metadata" poster="img/poster-member.jpg"><source src="member.mp4" type="video/mp4"></video>
+    <ol class="steps">
+      <li class="step"><div class="num">1</div><div class="body">
+        <h3>Open Plugins</h3>
+        <p>In the ChatGPT desktop app, click <b>Plugins</b> in the sidebar.</p>
+        <img src="img/mem-1-plugins.png" alt="Plugins in the ChatGPT sidebar" loading="lazy"></div></li>
+      <li class="step"><div class="num">2</div><div class="body">
+        <h3>Open the Jirav tab</h3>
+        <p>Click the <b>Jirav</b> tab, then <b>jirav</b>.</p>
+        <img src="img/mem-2-jirav-tab.png" alt="The Jirav tab with the jirav plugin" loading="lazy"></div></li>
+      <li class="step"><div class="num">3</div><div class="body">
+        <h3>Install plugin</h3>
+        <p>Click <b>Install plugin</b>. It takes a few seconds.</p>
+        <img src="img/mem-3-install.png" alt="Install plugin" loading="lazy"></div></li>
+      <li class="step"><div class="num">4</div><div class="body">
+        <h3>Try now</h3>
+        <p>ChatGPT shows <i>“jirav plugin installed”</i>. Click <b>Try now</b>.</p>
+        <img src="img/mem-4-try-now.png" alt="jirav plugin installed, Try now" loading="lazy"></div></li>
+      <li class="step"><div class="num">5</div><div class="body">
+        <h3>Ready to go</h3>
+        <p>You're in a <b>Work</b> chat with Jirav attached. Ask your first question, and see <a href="#first-use">First use</a> below.</p>
+        <img src="img/mem-5-ready.png" alt="A Work chat with Jirav attached" loading="lazy"></div></li>
+    </ol>
+  </div>
+    <a class="top" href="#choose">↑ Back to the choices</a>
+  </section>
+
+  <section class="route" id="own">
+    <p class="eyebrow">On your own</p>
+    <h2>Install Jirav on your own</h2>
+    <p class="sub">With a personal ChatGPT account, in the ChatGPT desktop app. You'll need this repository:</p>
+    <div class="repo"><code>Jirav-Inc/jirav-chatgpt-plugin</code><button class="pill small" onclick="copyText(this)">Copy</button></div>
+    <video controls playsinline preload="metadata" poster="img/poster-own.jpg"><source src="own.mp4" type="video/mp4"></video>
+    <ol class="steps">
+      <li class="step"><div class="num">1</div><div class="body">
+        <h3>Open Plugins</h3>
+        <p>In the ChatGPT desktop app, open <b>Plugins</b> from the sidebar.</p>
+        <img src="img/own-1-plugins.png" alt="Plugins in the ChatGPT sidebar" loading="lazy"></div></li>
+      <li class="step"><div class="num">2</div><div class="body">
+        <h3>Add a marketplace</h3>
+        <p>Click <b>Add</b> (top right) and choose <b>Add a marketplace</b>.</p>
+        <img src="img/own-2-add.png" alt="Add, then Add a marketplace" loading="lazy"></div></li>
+      <li class="step"><div class="num">3</div><div class="body">
+        <h3>Paste the repository</h3>
+        <p>Paste <code>Jirav-Inc/jirav-chatgpt-plugin</code> as the <b>Source</b>, leave the rest empty, and click
+          <b>Add marketplace</b>.</p>
+        <img src="img/own-3-source.png" alt="Add plugin marketplace, with the source filled in" loading="lazy"></div></li>
+      <li class="step"><div class="num">4</div><div class="body">
+        <h3>Install it</h3>
+        <p>ChatGPT shows <i>“jirav marketplace added”</i> and <b>jirav</b> appears under <b>Personal</b>. Click its <b>+</b>.</p>
+        <img src="img/own-4-install.png" alt="jirav under Personal, with its plus" loading="lazy"></div></li>
+      <li class="step"><div class="num">5</div><div class="body">
+        <h3>Try now</h3>
+        <p>ChatGPT shows <i>“Jirav plugin installed”</i>. Click <b>Try now</b>.</p>
+        <img src="img/own-5-try-now.png" alt="Jirav plugin installed, Try now" loading="lazy"></div></li>
+      <li class="step"><div class="num">6</div><div class="body">
+        <h3>Ready to go</h3>
+        <p>You're in a <b>Work</b> chat with Jirav attached. Ask your first question, and see <a href="#first-use">First use</a> below.</p>
+        <img src="img/own-6-ready.png" alt="A Work chat with Jirav attached" loading="lazy"></div></li>
+    </ol>
+    <a class="top" href="#choose">↑ Back to the choices</a>
+  </section>
+
+  <div class="panels">
+    <section class="panel" id="first-use">
+      <h2>First use</h2>
+      <ul>
+        <li>Use a <b>Work</b> chat: that's where Jirav works.</li>
+        <li>In ChatGPT, open <b>Settings › Browser</b> and, at the bottom under <b>Developer mode</b>, turn on
+          <b>Enable full CDP access</b> (ChatGPT marks it <i>Elevated risk</i>), then start a new chat. Jirav needs it to
+          read its pages accurately.</li>
+        <li>The first time, ChatGPT asks to allow developer tools access on Jirav's pages. Allow it, or Jirav can't read them.</li>
+        <li>When ChatGPT asks, sign in to Jirav yourself in ChatGPT's browser.</li>
+      </ul>
+      <p style="margin-top:12px">Then ask, for example: <i>“In Jirav, what's forecast OpEx for next quarter?”</i></p>
+    </section>
+    <section class="panel">
+      <h2>Updates</h2>
+      <p><b>From your workspace:</b> your workspace syncs Jirav from GitHub every day (an admin can press <b>Sync now</b>
+        under Marketplaces), and members' apps pick it up within minutes.</p>
+      <p><b>On your own:</b> ChatGPT fetches the new version the next time the app starts.</p>
+      <p>More in the <a href="https://github.com/Jirav-Inc/jirav-chatgpt-plugin#readme">README</a>.</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Jirav Inc.</span>
+    <span><a href="https://help.jirav.com/support-portal">Support portal</a> · <a href="https://help.jirav.com">Help center</a> ·
+      <a href="https://www.jirav.com/privacy-policy">Privacy policy</a></span>
+  </div>
+</footer>
+<script>
+  function copyText(b) {
+    try { navigator.clipboard.writeText(b.previousElementSibling.textContent);
+          b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1500); } catch (e) {}
+  }
+</script>
+</body>
+</html>
